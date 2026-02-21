@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.bumptech.glide.Glide
 
 private const val TAG = "CampgroundDetailActivity"
 const val CAMPGROUND_EXTRA = "CAMPGROUND_EXTRA"
@@ -18,17 +19,23 @@ class DetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
 
-        // TODO: Find the remaining Views for the screen
+        // Step 5: Find the remaining Views for the screen
         campgroundNameTV = findViewById(R.id.campgroundName)
+        campgroundDescriptionTV = findViewById(R.id.campgroundDescription)
+        campgroundLatLongTV = findViewById(R.id.campgroundLocation)
+        campgroundImageIV = findViewById(R.id.campgroundImage)
 
+        // Step 5: Get the extra from the Intent
+        val campground = intent.getSerializableExtra(CAMPGROUND_EXTRA) as Campground
 
-        // TODO: Get the extra from the Intent
+        // Step 5: Set the name, description, and latLong information from the campground
+        campgroundNameTV.text = campground.name
+        campgroundDescriptionTV.text = campground.description
+        campgroundLatLongTV.text = campground.latLong
 
-
-        // TODO:  Set the name, location, and description information
-
-
-        // TODO: Load the image using Glide
-
+        // Step 5: Load the image using Glide
+        Glide.with(this)
+            .load(campground.imageUrl)
+            .into(campgroundImageIV)
     }
 }
